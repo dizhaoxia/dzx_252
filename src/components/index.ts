@@ -1,0 +1,11 @@
+export { default as Background } from './Background';
+export { default as ProgressBar } from './ProgressBar';
+export { default as TreasureChest } from './TreasureChest';
+export { default as SpellingArea } from './SpellingArea';
+export { default as LetterButtons } from './LetterButtons';
+export { default as SubmitButton } from './SubmitButton';
+export { default as NextChestButton } from './NextChestButton';
+export { default as ErrorMessage } from './ErrorMessage';
+export { default as CoinEffect } from './CoinEffect';
+export { default as VictoryCelebration } from './VictoryCelebration';
+export { default as SettingsPanel } from './SettingsPanel';
