@@ -22,7 +22,7 @@ const balloonColors = [
 ];
 
 const VictoryCelebration: React.FC = () => {
-  const { showVictory, resetGame } = useGameStore();
+  const { showVictory, resetGame, showHiddenIsland, startHiddenIsland, setShowVictory, setCurrentView } = useGameStore();
   const [balloons, setBalloons] = useState<Balloon[]>([]);
   const [hasPlayed, setHasPlayed] = useState(false);
 
@@ -48,6 +48,18 @@ const VictoryCelebration: React.FC = () => {
     setHasPlayed(false);
     setBalloons([]);
     resetGame();
+  };
+
+  const handleHiddenIsland = () => {
+    setHasPlayed(false);
+    setBalloons([]);
+    setShowVictory(false);
+    startHiddenIsland();
+  };
+
+  const handleCertificate = () => {
+    setShowVictory(false);
+    setCurrentView('certificate');
   };
 
   return (
@@ -86,7 +98,7 @@ const VictoryCelebration: React.FC = () => {
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.8 }}
-              className="bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-3xl p-8 max-w-md mx-4 text-center shadow-2xl border-4 border-yellow-400"
+              className="bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-3xl p-6 md:p-8 max-w-md mx-4 text-center shadow-2xl border-4 border-yellow-400 max-h-[90vh] overflow-y-auto"
             >
               <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
@@ -111,14 +123,16 @@ const VictoryCelebration: React.FC = () => {
                 transition={{ delay: 1.4 }}
                 className="text-xl text-yellow-600 mb-6"
               >
-                恭喜你集齐了所有星星！⭐⭐⭐⭐⭐
+                {showHiddenIsland
+                  ? '恭喜你通关隐藏冒险岛！🎉🎉🎉'
+                  : '恭喜你集齐了所有星星！⭐⭐⭐⭐⭐'}
               </motion.p>
 
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 1.6 }}
-                className="flex gap-4 justify-center text-5xl mb-6"
+                className="flex gap-2 md:gap-3 justify-center text-4xl md:text-5xl mb-6"
               >
                 {['🎉', '🏆', '🎊', '🎈', '🎁'].map((emoji, i) => (
                   <motion.span
@@ -131,17 +145,41 @@ const VictoryCelebration: React.FC = () => {
                 ))}
               </motion.div>
 
-              <motion.button
+              <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 2 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handlePlayAgain}
-                className="px-10 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-2xl font-bold rounded-full shadow-xl hover:from-purple-600 hover:to-pink-600 transition-all"
+                className="space-y-3"
               >
-                🔄 再玩一次
-              </motion.button>
+                {!showHiddenIsland && (
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleHiddenIsland}
+                    className="w-full px-6 py-4 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-xl font-bold rounded-full shadow-xl hover:from-purple-600 hover:to-indigo-600 transition-all"
+                  >
+                    🏴‍☠️ 挑战隐藏冒险岛
+                  </motion.button>
+                )}
+
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleCertificate}
+                  className="w-full px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xl font-bold rounded-full shadow-xl hover:from-amber-600 hover:to-orange-600 transition-all"
+                >
+                  🏆 领取冒险王证书
+                </motion.button>
+
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handlePlayAgain}
+                  className="w-full px-6 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xl font-bold rounded-full shadow-xl hover:from-pink-600 hover:to-rose-600 transition-all"
+                >
+                  🔄 再玩一次
+                </motion.button>
+              </motion.div>
             </motion.div>
           </motion.div>
         </>

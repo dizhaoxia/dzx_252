@@ -3,70 +3,315 @@
     "id": 1,
     "name": "猫",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20cat%20for%20kids%2C%20bright%20colors%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["m", "a", "o"],
-    "zhuyin": ["ㄇ", "ㄠ"]
+    "pinyin": ["m", "ā", "o"],
+    "zhuyin": ["ㄇ", "ㄠ"],
+    "pinyinDisplay": "māo",
+    "isHidden": false
   },
   {
     "id": 2,
     "name": "狗",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20dog%20for%20kids%2C%20bright%20colors%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["g", "o", "u"],
-    "zhuyin": ["ㄍ", "ㄡ"]
+    "pinyin": ["g", "ǒ", "u"],
+    "zhuyin": ["ㄍ", "ㄡ"],
+    "pinyinDisplay": "gǒu",
+    "isHidden": false
   },
   {
     "id": 3,
     "name": "太阳",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20sun%20for%20kids%2C%20bright%20yellow%20orange%2C%20smiling%20face%2C%20white%20background&image_size=square",
-    "pinyin": ["t", "a", "i", "y", "a", "n", "g"],
-    "zhuyin": ["ㄊ", "ㄞ", "ㄧ", "ㄤ"]
+    "pinyin": ["t", "à", "i", "y", "á", "n", "g"],
+    "zhuyin": ["ㄊ", "ㄞ", "ㄧ", "ㄤ"],
+    "pinyinDisplay": "tài yáng",
+    "isHidden": false
   },
   {
     "id": 4,
     "name": "汽车",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20car%20for%20kids%2C%20red%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["q", "i", "c", "h", "e"],
-    "zhuyin": ["ㄑ", "ㄧ", "ㄔ", "ㄜ"]
+    "pinyin": ["q", "ì", "ch", "ē"],
+    "zhuyin": ["ㄑ", "ㄧ", "ㄔ", "ㄜ"],
+    "pinyinDisplay": "qì chē",
+    "isHidden": false
   },
   {
     "id": 5,
     "name": "鸟",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20bird%20for%20kids%2C%20blue%20color%2C%20flying%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["n", "i", "a", "o"],
-    "zhuyin": ["ㄋ", "ㄧ", "ㄠ"]
+    "pinyin": ["n", "i", "ǎ", "o"],
+    "zhuyin": ["ㄋ", "ㄧ", "ㄠ"],
+    "pinyinDisplay": "niǎo",
+    "isHidden": false
   },
   {
     "id": 6,
     "name": "鱼",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20fish%20for%20kids%2C%20orange%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["y", "u"],
-    "zhuyin": ["ㄩ"]
+    "pinyin": ["y", "ú"],
+    "zhuyin": ["ㄩ"],
+    "pinyinDisplay": "yú",
+    "isHidden": false
   },
   {
     "id": 7,
     "name": "花",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20flower%20for%20kids%2C%20pink%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["h", "u", "a"],
-    "zhuyin": ["ㄏ", "ㄨ", "ㄚ"]
+    "pinyin": ["h", "u", "ā"],
+    "zhuyin": ["ㄏ", "ㄨ", "ㄚ"],
+    "pinyinDisplay": "huā",
+    "isHidden": false
   },
   {
     "id": 8,
     "name": "球",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20ball%20for%20kids%2C%20rainbow%20colors%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["q", "i", "u"],
-    "zhuyin": ["ㄑ", "ㄧ", "ㄡ"]
+    "pinyin": ["q", "i", "ú"],
+    "zhuyin": ["ㄑ", "ㄧ", "ㄡ"],
+    "pinyinDisplay": "qiú",
+    "isHidden": false
   },
   {
     "id": 9,
     "name": "星星",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20star%20for%20kids%2C%20yellow%20color%2C%20twinkling%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["x", "i", "n", "g", "x", "i", "n", "g"],
-    "zhuyin": ["ㄒ", "ㄧ", "ㄥ", "ㄒ", "ㄧ", "ㄥ"]
+    "pinyin": ["x", "ī", "n", "g", "x", "ī", "n", "g"],
+    "zhuyin": ["ㄒ", "ㄧ", "ㄥ", "ㄒ", "ㄧ", "ㄥ"],
+    "pinyinDisplay": "xīng xīng",
+    "isHidden": false
   },
   {
     "id": 10,
     "name": "月亮",
     "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20moon%20for%20kids%2C%20yellow%20crescent%2C%20smiling%20face%2C%20simple%20drawing%2C%20white%20background&image_size=square",
-    "pinyin": ["y", "u", "e", "l", "i", "a", "n", "g"],
-    "zhuyin": ["ㄩ", "ㄝ", "ㄌ", "ㄧ", "ㄤ"]
+    "pinyin": ["y", "u", "è", "l", "i", "à", "n", "g"],
+    "zhuyin": ["ㄩ", "ㄝ", "ㄌ", "ㄧ", "ㄤ"],
+    "pinyinDisplay": "yuè liàng",
+    "isHidden": false
+  },
+  {
+    "id": 11,
+    "name": "大象",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20elephant%20for%20kids%2C%20gray%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["d", "à", "x", "i", "à", "n", "g"],
+    "zhuyin": ["ㄉ", "ㄚ", "ㄒ", "ㄧ", "ㄤ"],
+    "pinyinDisplay": "dà xiàng",
+    "isHidden": false
+  },
+  {
+    "id": 12,
+    "name": "兔子",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20rabbit%20for%20kids%2C%20white%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["t", "ù", "z", "i"],
+    "zhuyin": ["ㄊ", "ㄨ", "ㄗ"],
+    "pinyinDisplay": "tù zi",
+    "isHidden": false
+  },
+  {
+    "id": 13,
+    "name": "苹果",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20apple%20for%20kids%2C%20red%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["p", "í", "n", "g", "g", "u", "ǒ"],
+    "zhuyin": ["ㄆ", "ㄧ", "ㄥ", "ㄍ", "ㄨ", "ㄛ"],
+    "pinyinDisplay": "píng guǒ",
+    "isHidden": false
+  },
+  {
+    "id": 14,
+    "name": "香蕉",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20banana%20for%20kids%2C%20yellow%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["x", "i", "ā", "n", "g", "j", "i", "ā", "o"],
+    "zhuyin": ["ㄒ", "ㄧ", "ㄤ", "ㄐ", "ㄧ", "ㄠ"],
+    "pinyinDisplay": "xiāng jiāo",
+    "isHidden": false
+  },
+  {
+    "id": 15,
+    "name": "飞机",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20airplane%20for%20kids%2C%20blue%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["f", "ē", "i", "j", "ī"],
+    "zhuyin": ["ㄈ", "ㄟ", "ㄐ", "ㄧ"],
+    "pinyinDisplay": "fēi jī",
+    "isHidden": false
+  },
+  {
+    "id": 16,
+    "name": "船",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20boat%20ship%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["ch", "u", "á", "n"],
+    "zhuyin": ["ㄔ", "ㄨ", "ㄢ"],
+    "pinyinDisplay": "chuán",
+    "isHidden": false
+  },
+  {
+    "id": 17,
+    "name": "雨",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20rain%20cloud%20with%20raindrops%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["y", "ǔ"],
+    "zhuyin": ["ㄩ"],
+    "pinyinDisplay": "yǔ",
+    "isHidden": false
+  },
+  {
+    "id": 18,
+    "name": "云",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20cloud%20for%20kids%2C%20white%20fluffy%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["y", "ú", "n"],
+    "zhuyin": ["ㄩ", "ㄣ"],
+    "pinyinDisplay": "yún",
+    "isHidden": false
+  },
+  {
+    "id": 19,
+    "name": "书",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20book%20for%20kids%2C%20colorful%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["sh", "ū"],
+    "zhuyin": ["ㄕ", "ㄨ"],
+    "pinyinDisplay": "shū",
+    "isHidden": false
+  },
+  {
+    "id": 20,
+    "name": "笔",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20pencil%20for%20kids%2C%20yellow%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["b", "ǐ"],
+    "zhuyin": ["ㄅ", "ㄧ"],
+    "pinyinDisplay": "bǐ",
+    "isHidden": false
+  },
+  {
+    "id": 21,
+    "name": "熊猫",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20panda%20for%20kids%2C%20black%20white%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["x", "i", "ó", "n", "g", "m", "ā", "o"],
+    "zhuyin": ["ㄒ", "ㄩ", "ㄥ", "ㄇ", "ㄠ"],
+    "pinyinDisplay": "xióng māo",
+    "isHidden": false
+  },
+  {
+    "id": 22,
+    "name": "老虎",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20tiger%20for%20kids%2C%20orange%20black%20stripes%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["l", "ǎ", "o", "h", "ǔ"],
+    "zhuyin": ["ㄌ", "ㄠ", "ㄏ", "ㄨ"],
+    "pinyinDisplay": "lǎo hǔ",
+    "isHidden": false
+  },
+  {
+    "id": 23,
+    "name": "房子",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20house%20for%20kids%2C%20red%20roof%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["f", "á", "n", "g", "z", "i"],
+    "zhuyin": ["ㄈ", "ㄤ", "ㄗ"],
+    "pinyinDisplay": "fáng zi",
+    "isHidden": false
+  },
+  {
+    "id": 24,
+    "name": "树",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20tree%20for%20kids%2C%20green%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["sh", "ù"],
+    "zhuyin": ["ㄕ", "ㄨ"],
+    "pinyinDisplay": "shù",
+    "isHidden": false
+  },
+  {
+    "id": 25,
+    "name": "西瓜",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20watermelon%20for%20kids%2C%20green%20red%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["x", "ī", "g", "u", "ā"],
+    "zhuyin": ["ㄒ", "ㄧ", "ㄍ", "ㄨ", "ㄚ"],
+    "pinyinDisplay": "xī guā",
+    "isHidden": false
+  },
+  {
+    "id": 26,
+    "name": "葡萄",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20grapes%20for%20kids%2C%20purple%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["p", "ú", "t", "á", "o"],
+    "zhuyin": ["ㄆ", "ㄨ", "ㄊ", "ㄠ"],
+    "pinyinDisplay": "pú táo",
+    "isHidden": false
+  },
+  {
+    "id": 27,
+    "name": "火车",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20train%20for%20kids%2C%20red%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["h", "u", "ǒ", "ch", "ē"],
+    "zhuyin": ["ㄏ", "ㄨ", "ㄛ", "ㄔ", "ㄜ"],
+    "pinyinDisplay": "huǒ chē",
+    "isHidden": false
+  },
+  {
+    "id": 28,
+    "name": "自行车",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20bicycle%20for%20kids%2C%20colorful%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["z", "ì", "x", "í", "n", "g", "ch", "ē"],
+    "zhuyin": ["ㄗ", "ㄧ", "ㄒ", "ㄧ", "ㄥ", "ㄔ", "ㄜ"],
+    "pinyinDisplay": "zì xíng chē",
+    "isHidden": false
+  },
+  {
+    "id": 29,
+    "name": "老师",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20teacher%20for%20kids%2C%20friendly%20face%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["l", "ǎ", "o", "sh", "ī"],
+    "zhuyin": ["ㄌ", "ㄠ", "ㄕ", "ㄧ"],
+    "pinyinDisplay": "lǎo shī",
+    "isHidden": false
+  },
+  {
+    "id": 30,
+    "name": "朋友",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20two%20kids%20friends%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["p", "é", "n", "g", "y", "o", "u"],
+    "zhuyin": ["ㄆ", "ㄥ", "ㄧ", "ㄡ"],
+    "pinyinDisplay": "péng you",
+    "isHidden": false
+  },
+  {
+    "id": 101,
+    "name": "窗户",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20window%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["ch", "u", "ā", "n", "g", "h", "ù"],
+    "zhuyin": ["ㄔ", "ㄨ", "ㄤ", "ㄏ", "ㄨ"],
+    "pinyinDisplay": "chuāng hù",
+    "isHidden": true
+  },
+  {
+    "id": 102,
+    "name": "书桌",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20desk%20for%20kids%2C%20wooden%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["sh", "ū", "zh", "u", "ō"],
+    "zhuyin": ["ㄕ", "ㄨ", "ㄓ", "ㄨ", "ㄛ"],
+    "pinyinDisplay": "shū zhuō",
+    "isHidden": true
+  },
+  {
+    "id": 103,
+    "name": "冰箱",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20refrigerator%20for%20kids%2C%20white%20color%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["b", "ī", "n", "g", "x", "i", "ā", "n", "g"],
+    "zhuyin": ["ㄅ", "ㄧ", "ㄥ", "ㄒ", "ㄧ", "ㄤ"],
+    "pinyinDisplay": "bīng xiāng",
+    "isHidden": true
+  },
+  {
+    "id": 104,
+    "name": "电视",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20tv%20television%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["d", "i", "à", "n", "sh", "ì"],
+    "zhuyin": ["ㄉ", "ㄧ", "ㄢ", "ㄕ", "ㄧ"],
+    "pinyinDisplay": "diàn shì",
+    "isHidden": true
+  },
+  {
+    "id": 105,
+    "name": "钟表",
+    "imageUrl": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20cartoon%20clock%20for%20kids%2C%20simple%20drawing%2C%20white%20background&image_size=square",
+    "pinyin": ["zh", "ō", "n", "g", "b", "i", "ǎ", "o"],
+    "zhuyin": ["ㄓ", "ㄨ", "ㄥ", "ㄅ", "ㄧ", "ㄠ"],
+    "pinyinDisplay": "zhōng biǎo",
+    "isHidden": true
   }
 ]

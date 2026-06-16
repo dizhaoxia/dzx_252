@@ -3,11 +3,56 @@ import { motion } from 'framer-motion';
 import { useGameStore } from '../store/gameStore';
 import { soundManager } from '../utils/soundManager';
 
-const pinyinAlphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
-const zhuyinSymbols = ['ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ', 'ㄋ', 'ㄌ', 'ㄍ', 'ㄎ', 'ㄏ', 'ㄐ', 'ㄑ', 'ㄒ', 'ㄓ', 'ㄔ', 'ㄕ', 'ㄖ', 'ㄗ', 'ㄘ', 'ㄙ', 'ㄧ', 'ㄨ', 'ㄩ', 'ㄚ', 'ㄛ', 'ㄜ', 'ㄝ', 'ㄞ', 'ㄟ', 'ㄠ', 'ㄡ', 'ㄢ', 'ㄣ', 'ㄤ', 'ㄥ', 'ㄦ'];
+const pinyinAlphabet = [
+  'b', 'p', 'm', 'f', 'd', 't', 'n', 'l',
+  'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r',
+  'z', 'c', 's', 'y', 'w',
+  'a', 'o', 'e', 'i', 'u', 'ü',
+  'ā', 'á', 'ǎ', 'à',
+  'ō', 'ó', 'ǒ', 'ò',
+  'ē', 'é', 'ě', 'è',
+  'ī', 'í', 'ǐ', 'ì',
+  'ū', 'ú', 'ǔ', 'ù',
+  'ǖ', 'ǘ', 'ǚ', 'ǜ',
+];
+
+const zhuyinSymbols = [
+  'ㄅ', 'ㄆ', 'ㄇ', 'ㄈ', 'ㄉ', 'ㄊ', 'ㄋ', 'ㄌ',
+  'ㄍ', 'ㄎ', 'ㄏ', 'ㄐ', 'ㄑ', 'ㄒ',
+  'ㄓ', 'ㄔ', 'ㄕ', 'ㄖ',
+  'ㄗ', 'ㄘ', 'ㄙ',
+  'ㄧ', 'ㄨ', 'ㄩ',
+  'ㄚ', 'ㄛ', 'ㄜ', 'ㄝ',
+  'ㄞ', 'ㄟ', 'ㄠ', 'ㄡ',
+  'ㄢ', 'ㄣ', 'ㄤ', 'ㄥ', 'ㄦ',
+];
+
+const pinyinSimilarGroups = [
+  ['b', 'd', 'p', 'q'],
+  ['m', 'n'],
+  ['f', 't'],
+  ['g', 'k', 'h'],
+  ['j', 'q', 'x'],
+  ['zh', 'ch', 'sh', 'r'],
+  ['z', 'c', 's'],
+  ['a', 'o', 'e'],
+  ['i', 'u', 'ü'],
+];
+
+const zhuyinSimilarGroups = [
+  ['ㄅ', 'ㄉ', 'ㄆ', 'ㄊ'],
+  ['ㄇ', 'ㄋ'],
+  ['ㄈ', 'ㄊ'],
+  ['ㄍ', 'ㄎ', 'ㄏ'],
+  ['ㄐ', 'ㄑ', 'ㄒ'],
+  ['ㄓ', 'ㄔ', 'ㄕ', 'ㄖ'],
+  ['ㄗ', 'ㄘ', 'ㄙ'],
+  ['ㄧ', 'ㄨ', 'ㄩ'],
+  ['ㄚ', 'ㄛ', 'ㄜ', 'ㄝ'],
+];
 
 const LetterButtons: React.FC = () => {
-  const { addLetter, currentSpelling, isChestOpen, chestWords, currentChestIndex, inputMode, showError } = useGameStore();
+  const { addLetter, currentSpelling, isChestOpen, chestWords, currentChestIndex, inputMode, showError, difficulty } = useGameStore();
   const currentWord = chestWords[currentChestIndex];
 
   const candidateLetters = useMemo(() => {
@@ -15,6 +60,7 @@ const LetterButtons: React.FC = () => {
 
     const correctLetters = inputMode === 'pinyin' ? currentWord.pinyin : currentWord.zhuyin;
     const allLetters = inputMode === 'pinyin' ? pinyinAlphabet : zhuyinSymbols;
+    const similarGroups = inputMode === 'pinyin' ? pinyinSimilarGroups : zhuyinSimilarGroups;
     
     const nextCorrectIndex = currentSpelling.length;
     const nextCorrectLetter = correctLetters[nextCorrectIndex];
@@ -23,14 +69,33 @@ const LetterButtons: React.FC = () => {
     const availableDistractors = allLetters.filter(l => !usedLetters.has(l));
     
     const distractors: string[] = [];
-    while (distractors.length < 2 && availableDistractors.length > 0) {
-      const randomIndex = Math.floor(Math.random() * availableDistractors.length);
-      distractors.push(availableDistractors.splice(randomIndex, 1)[0]);
+    const distractorCount = difficulty === 'easy' ? 2 : 5;
+
+    if (difficulty === 'hard' && nextCorrectLetter) {
+      for (const group of similarGroups) {
+        if (group.includes(nextCorrectLetter)) {
+          const similarLetters = group.filter(l => l !== nextCorrectLetter && !usedLetters.has(l));
+          while (distractors.length < Math.min(3, similarLetters.length) && distractors.length < distractorCount) {
+            const randomIndex = Math.floor(Math.random() * similarLetters.length);
+            const letter = similarLetters[randomIndex];
+            if (!distractors.includes(letter)) {
+              distractors.push(letter);
+            }
+          }
+          break;
+        }
+      }
+    }
+
+    const remainingDistractors = availableDistractors.filter(l => !distractors.includes(l));
+    while (distractors.length < distractorCount && remainingDistractors.length > 0) {
+      const randomIndex = Math.floor(Math.random() * remainingDistractors.length);
+      distractors.push(remainingDistractors.splice(randomIndex, 1)[0]);
     }
 
     const candidates = [...correctLetters, ...distractors];
     return candidates.sort(() => Math.random() - 0.5);
-  }, [currentWord, currentSpelling.length, inputMode]);
+  }, [currentWord, currentSpelling.length, inputMode, difficulty]);
 
   const handleLetterClick = (letter: string) => {
     if (!isChestOpen) {

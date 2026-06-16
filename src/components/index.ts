@@ -9,3 +9,8 @@ export { default as ErrorMessage } from './ErrorMessage';
 export { default as CoinEffect } from './CoinEffect';
 export { default as VictoryCelebration } from './VictoryCelebration';
 export { default as SettingsPanel } from './SettingsPanel';
+export { default as ModeToggle } from './ModeToggle';
+export { default as ParentPanel } from './ParentPanel';
+export { default as Gallery } from './Gallery';
+export { default as GalleryButton } from './GalleryButton';
+export { default as Certificate } from './Certificate';

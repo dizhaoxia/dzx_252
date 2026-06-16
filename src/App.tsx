@@ -1,24 +1,40 @@
 import React, { useEffect } from 'react';
 import { useGameStore } from './store/gameStore';
 import { soundManager } from './utils/soundManager';
-import Background from './components/Background';
-import ProgressBar from './components/ProgressBar';
-import TreasureChest from './components/TreasureChest';
-import SpellingArea from './components/SpellingArea';
-import LetterButtons from './components/LetterButtons';
-import SubmitButton from './components/SubmitButton';
-import NextChestButton from './components/NextChestButton';
-import ErrorMessage from './components/ErrorMessage';
-import CoinEffect from './components/CoinEffect';
-import VictoryCelebration from './components/VictoryCelebration';
-import SettingsPanel from './components/SettingsPanel';
+import { voiceManager } from './utils/voiceManager';
+import {
+  Background,
+  ProgressBar,
+  TreasureChest,
+  SpellingArea,
+  LetterButtons,
+  SubmitButton,
+  NextChestButton,
+  ErrorMessage,
+  CoinEffect,
+  VictoryCelebration,
+  ModeToggle,
+  ParentPanel,
+  Gallery,
+  GalleryButton,
+  Certificate,
+} from './components';
 
 function App() {
-  const { musicEnabled, soundEnabled, isChestOpen, currentChestIndex } = useGameStore();
+  const {
+    musicEnabled,
+    soundEnabled,
+    voiceEnabled,
+    isChestOpen,
+    currentChestIndex,
+    chestWords,
+    inputMode,
+  } = useGameStore();
 
   useEffect(() => {
     soundManager.setMusicEnabled(musicEnabled);
     soundManager.setSoundEnabled(soundEnabled);
+    voiceManager.setEnabled(voiceEnabled);
     
     const handleInteraction = () => {
       soundManager.playBackgroundMusic();
@@ -43,25 +59,33 @@ function App() {
     soundManager.setSoundEnabled(soundEnabled);
   }, [soundEnabled]);
 
+  useEffect(() => {
+    voiceManager.setEnabled(voiceEnabled);
+  }, [voiceEnabled]);
+
   const handleChestOpen = React.useCallback(() => {
-    // Additional logic when chest opens can go here
   }, []);
+
+  const currentWord = chestWords[currentChestIndex];
 
   return (
     <div className="min-h-screen relative">
       <Background />
       
       <div className="relative z-10 min-h-screen flex flex-col">
-        <header className="text-center py-2 px-3 flex-shrink-0">
+        <GalleryButton />
+
+        <header className="text-center py-2 px-3 flex-shrink-0 pt-16 md:pt-4">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-1">
-            🏝️ 拼音冒险岛
+            {inputMode === 'pinyin' ? '🏝️ 拼音冒险岛' : '🏝️ 注音冒险岛'}
           </h1>
           <p className="text-white/90 text-xs sm:text-sm md:text-base drop-shadow">
-            点击字母，打开宝箱，收集星星！
+            点击{inputMode === 'pinyin' ? '字母' : '符号'}，打开宝箱，收集星星！
           </p>
         </header>
 
-        <div className="flex-shrink-0 px-3">
+        <div className="flex-shrink-0 px-3 pt-2">
+          <ModeToggle />
           <ProgressBar />
         </div>
 
@@ -70,6 +94,17 @@ function App() {
             <TreasureChest onChestOpen={handleChestOpen} />
             
             <div className="w-full space-y-3">
+              {currentWord && (
+                <div className="text-center">
+                  <p className="text-white text-lg md:text-xl font-bold drop-shadow-lg">
+                    请拼写：
+                    <span className="ml-2 bg-white/20 px-3 py-1 rounded-lg">
+                      {inputMode === 'pinyin' ? currentWord.pinyinDisplay : currentWord.zhuyin.join(' ')}
+                    </span>
+                  </p>
+                </div>
+              )}
+              
               <SpellingArea />
               <LetterButtons />
               
@@ -87,7 +122,9 @@ function App() {
         </footer>
       </div>
 
-      <SettingsPanel />
+      <ParentPanel />
+      <Gallery />
+      <Certificate />
       <ErrorMessage />
       <CoinEffect />
       <VictoryCelebration />

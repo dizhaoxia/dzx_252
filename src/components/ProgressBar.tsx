@@ -3,12 +3,19 @@ import { motion } from 'framer-motion';
 import { useGameStore } from '../store/gameStore';
 
 const ProgressBar: React.FC = () => {
-  const { stars, currentChestIndex } = useGameStore();
+  const { stars, currentChestIndex, chestWords, showHiddenIsland } = useGameStore();
+  const totalChests = chestWords.length;
 
   return (
     <div className="w-full max-w-md mx-auto mb-2 md:mb-4">
+      <div className="text-center mb-1">
+        <span className={`text-xs md:text-sm font-bold px-3 py-1 rounded-full ${showHiddenIsland ? 'bg-purple-500 text-white' : 'bg-yellow-400 text-yellow-900'}`}>
+          {showHiddenIsland ? '🏴‍☠️ 隐藏冒险岛' : '🏝️ 主冒险岛'}
+        </span>
+      </div>
+      
       <div className="flex items-center justify-center gap-1 md:gap-2 mb-1 md:mb-2">
-        {[...Array(5)].map((_, i) => (
+        {[...Array(totalChests)].map((_, i) => (
           <motion.div
             key={i}
             initial={{ scale: 1 }}
@@ -27,12 +34,14 @@ const ProgressBar: React.FC = () => {
       </div>
       
       <div className="flex items-center justify-center gap-1">
-        {[...Array(5)].map((_, i) => (
+        {[...Array(totalChests)].map((_, i) => (
           <div
             key={i}
-            className={`w-8 md:w-10 h-2 md:h-3 rounded-full transition-all duration-300 ${
+            className={`w-6 md:w-8 h-2 md:h-3 rounded-full transition-all duration-300 ${
               i <= currentChestIndex
-                ? 'bg-gradient-to-r from-yellow-400 to-yellow-500'
+                ? showHiddenIsland
+                  ? 'bg-gradient-to-r from-purple-400 to-pink-500'
+                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500'
                 : 'bg-gray-300'
             }`}
           />
@@ -40,7 +49,7 @@ const ProgressBar: React.FC = () => {
       </div>
       
       <p className="text-center text-white font-bold text-sm md:text-base mt-1 md:mt-2 drop-shadow-lg">
-        第 {currentChestIndex + 1} / 5 个宝箱
+        第 {currentChestIndex + 1} / {totalChests} 个宝箱
       </p>
     </div>
   );
