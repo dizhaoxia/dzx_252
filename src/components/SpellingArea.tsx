@@ -28,12 +28,12 @@ const SpellingArea: React.FC = () => {
 
   return (
     <div className="w-full max-w-md mx-auto">
-      <div className="bg-white/90 backdrop-blur rounded-3xl p-4 shadow-xl border-4 border-purple-300">
-        <div className="flex items-center justify-center gap-2 min-h-[80px] flex-wrap">
+      <div className="bg-white/90 backdrop-blur rounded-2xl md:rounded-3xl p-3 md:p-4 shadow-xl border-4 border-purple-300">
+        <div className="flex items-center justify-center gap-1 md:gap-2 min-h-[64px] md:min-h-[80px] flex-wrap">
           {[...Array(targetLength)].map((_, i) => (
             <div
               key={i}
-              className="w-14 h-14 rounded-xl border-4 border-dashed border-purple-300 flex items-center justify-center"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-lg md:rounded-xl border-4 border-dashed border-purple-300 flex items-center justify-center flex-shrink-0"
             >
               <AnimatePresence mode="wait">
                 {currentSpelling[i] && (
@@ -45,7 +45,7 @@ const SpellingArea: React.FC = () => {
                     whileHover={!isChestOpen ? { scale: 1.1 } : {}}
                     whileTap={!isChestOpen ? { scale: 0.9 } : {}}
                     onClick={() => handleRemoveLetter(i)}
-                    className="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 text-white text-2xl font-bold flex items-center justify-center shadow-lg cursor-pointer"
+                    className="w-10 h-10 md:w-12 md:h-12 rounded-md md:rounded-lg bg-gradient-to-br from-purple-500 to-purple-600 text-white text-xl md:text-2xl font-bold flex items-center justify-center shadow-lg cursor-pointer"
                     disabled={isChestOpen}
                   >
                     {currentSpelling[i]}
@@ -56,13 +56,13 @@ const SpellingArea: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-4 flex justify-center">
+        <div className="mt-3 md:mt-4 flex justify-center">
           <motion.button
             whileHover={currentSpelling.length > 0 && !isChestOpen ? { scale: 1.05 } : {}}
             whileTap={currentSpelling.length > 0 && !isChestOpen ? { scale: 0.95 } : {}}
             onClick={handleClear}
             disabled={currentSpelling.length === 0 || isChestOpen}
-            className={`px-6 py-2 rounded-full font-bold text-lg transition-all ${
+            className={`px-5 py-2 md:px-6 md:py-2 rounded-full font-bold text-base md:text-lg transition-all ${
               currentSpelling.length > 0 && !isChestOpen
                 ? 'bg-red-500 text-white shadow-lg hover:bg-red-600'
                 : 'bg-gray-300 text-gray-500 cursor-not-allowed'

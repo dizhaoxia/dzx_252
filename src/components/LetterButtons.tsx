@@ -48,8 +48,8 @@ const LetterButtons: React.FC = () => {
 
   return (
     <div className="w-full max-w-lg mx-auto">
-      <div className="bg-white/90 backdrop-blur rounded-3xl p-4 shadow-xl border-4 border-blue-300">
-        <div className="flex flex-wrap justify-center gap-3">
+      <div className="bg-white/90 backdrop-blur rounded-2xl md:rounded-3xl p-3 md:p-4 shadow-xl border-4 border-blue-300">
+        <div className="flex flex-wrap justify-center gap-2 md:gap-3">
           {candidateLetters.map((letter, index) => {
             const isNextCorrect = letter === nextCorrectLetter && !isChestOpen;
             
@@ -60,7 +60,7 @@ const LetterButtons: React.FC = () => {
                 whileTap={!isChestOpen ? { scale: 0.9 } : {}}
                 onClick={() => handleLetterClick(letter)}
                 disabled={isChestOpen}
-                className={`w-16 h-16 rounded-2xl text-3xl font-bold flex items-center justify-center shadow-lg transition-all duration-200 ${
+                className={`w-14 h-14 md:w-16 md:h-16 rounded-xl md:rounded-2xl text-2xl md:text-3xl font-bold flex items-center justify-center shadow-lg transition-all duration-200 min-w-[56px] min-h-[56px] ${
                   isNextCorrect
                     ? 'bg-gradient-to-br from-yellow-400 to-yellow-500 text-yellow-900 animate-breathe'
                     : 'bg-gradient-to-br from-blue-400 to-blue-500 text-white'

@@ -19,7 +19,7 @@ const TreasureChest: React.FC<TreasureChestProps> = ({ onChestOpen }) => {
   }, [isChestOpen, onChestOpen]);
 
   return (
-    <div className="flex flex-col items-center gap-6">
+    <div className="flex flex-row items-center justify-center gap-3 md:gap-6">
       <AnimatePresence>
         {currentWord && (
           <motion.div
@@ -27,9 +27,9 @@ const TreasureChest: React.FC<TreasureChestProps> = ({ onChestOpen }) => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            className="bg-white rounded-3xl p-4 shadow-2xl border-4 border-yellow-400"
+            className="bg-white rounded-2xl md:rounded-3xl p-3 md:p-4 shadow-2xl border-4 border-yellow-400"
           >
-            <div className="w-48 h-48 rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
+            <div className="w-28 h-28 md:w-40 md:h-40 rounded-xl md:rounded-2xl overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
               <img
                 src={currentWord.imageUrl}
                 alt={currentWord.name}
@@ -37,7 +37,7 @@ const TreasureChest: React.FC<TreasureChestProps> = ({ onChestOpen }) => {
                 loading="lazy"
               />
             </div>
-            <p className="text-center text-3xl font-bold mt-3 text-gray-700">
+            <p className="text-center text-2xl md:text-3xl font-bold mt-2 md:mt-3 text-gray-700">
               {currentWord.name}
             </p>
           </motion.div>
@@ -47,7 +47,7 @@ const TreasureChest: React.FC<TreasureChestProps> = ({ onChestOpen }) => {
       <motion.div
         animate={showError ? { x: [-10, 10, -10, 10, 0] } : {}}
         transition={{ duration: 0.5 }}
-        className="treasure-chest"
+        className="treasure-chest scale-75 md:scale-100"
       >
         <div className={`chest-glow ${isChestOpen ? 'active' : ''}`} />
         <div className={`chest-lid ${isChestOpen ? 'open' : ''}`} />
@@ -55,7 +55,7 @@ const TreasureChest: React.FC<TreasureChestProps> = ({ onChestOpen }) => {
         {!isChestOpen && <div className="chest-lock" />}
         
         {isChestOpen && (
-          <div className="absolute top-8 left-1/2 -translate-x-1/2 text-6xl">
+          <div className="absolute top-8 left-1/2 -translate-x-1/2 text-5xl md:text-6xl">
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}

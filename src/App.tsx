@@ -48,36 +48,40 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <div className="min-h-screen relative">
       <Background />
       
-      <div className="relative z-10 min-h-screen flex flex-col py-4 px-4">
-        <header className="text-center mb-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-white drop-shadow-lg mb-2">
+      <div className="relative z-10 min-h-screen flex flex-col">
+        <header className="text-center py-2 px-3 flex-shrink-0">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-1">
             🏝️ 拼音冒险岛
           </h1>
-          <p className="text-white/90 text-lg drop-shadow">
+          <p className="text-white/90 text-xs sm:text-sm md:text-base drop-shadow">
             点击字母，打开宝箱，收集星星！
           </p>
         </header>
 
-        <ProgressBar />
+        <div className="flex-shrink-0 px-3">
+          <ProgressBar />
+        </div>
 
-        <main className="flex-1 flex flex-col items-center justify-center gap-6 max-w-2xl mx-auto w-full">
-          <TreasureChest onChestOpen={handleChestOpen} />
-          
-          <div className="w-full space-y-4">
-            <SpellingArea />
-            <LetterButtons />
+        <main className="flex-1 overflow-y-auto overflow-x-hidden px-3 pb-4 scroll-smooth">
+          <div className="flex flex-col items-center gap-3 max-w-2xl mx-auto">
+            <TreasureChest onChestOpen={handleChestOpen} />
             
-            <div className="h-16 flex items-center justify-center">
-              {!isChestOpen ? <SubmitButton /> : <NextChestButton />}
+            <div className="w-full space-y-3">
+              <SpellingArea />
+              <LetterButtons />
+              
+              <div className="h-12 sm:h-14 flex items-center justify-center">
+                {!isChestOpen ? <SubmitButton /> : <NextChestButton />}
+              </div>
             </div>
           </div>
         </main>
 
-        <footer className="text-center mt-4">
-          <p className="text-white/70 text-sm">
+        <footer className="text-center py-2 px-3 flex-shrink-0">
+          <p className="text-white/70 text-xs">
             💡 点击黄色发光的按钮可以按顺序拼写哦！
           </p>
         </footer>

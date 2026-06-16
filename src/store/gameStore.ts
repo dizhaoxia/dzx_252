@@ -21,6 +21,10 @@ const initialState: Omit<GameState, 'chestWords'> = {
   showVictory: false,
 };
 
+const isValidChestWords = (words: Word[] | undefined): words is Word[] => {
+  return Array.isArray(words) && words.length === 5 && words.every(w => w && w.id && w.name && w.pinyin && w.zhuyin);
+};
+
 export const useGameStore = create<GameState & GameActions>()(
   persist(
     (set, get) => ({
@@ -128,6 +132,14 @@ export const useGameStore = create<GameState & GameActions>()(
         inputMode: state.inputMode,
         chestWords: state.chestWords,
       }),
+      onRehydrateStorage: () => (state) => {
+        if (state && !isValidChestWords(state.chestWords)) {
+          state.chestWords = getRandomChestWords();
+        }
+        if (state && state.currentChestIndex >= 5) {
+          state.currentChestIndex = 0;
+        }
+      },
     }
   )
 );
